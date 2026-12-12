@@ -1,0 +1,167 @@
+---
+import { Image } from "astro:assets";
+import { css } from "../../styled-system/css";
+import Content from "../components/Content.astro";
+import Section from "../components/Section.astro";
+import C109Layout from "../layouts/C109Layout.astro";
+
+import hero_pc from "../assets/c109/hero_pc.png";
+import hero_mobile from "../assets/c109/hero_mobile.png";
+import cry_and_night from '../assets/kazusa/cry_and_night.png';
+import play_back_ticket from "../assets/c109/play_back_ticket.png";
+import schwarze_schwalbe from '../assets/katsuki/schwarze_schwalbe.png';
+import shiori from '../assets/c109/shiori.png';
+import WorksCard from "../components/c109/WorksCard.astro";
+import { vstack } from "../../styled-system/patterns";
+
+const code = `<a href="https://www.ak47.work/c109">
+  <img
+      src="https://www.ak47.work/assets/banner/c109_banner.png"
+      alt="C109 出展情報 | 火曜日（1 日目）西 2 き 38a「アヴァンガルダ」| AK47"s HomePage"
+  >
+</a>
+`;
+---
+
+<C109Layout pageTitle="C109 出展情報 | 火曜日（1 日目）西 2 き 38a「アヴァンガルダ」">
+  <Image src={hero_pc} alt="Hero of C109" class={css({ display: { base: "none", md: "block" }, pt: "2" })} />
+  <Image src={hero_mobile} alt="Hero of C109" class={css({ display: { base: "block", md: "none" } })} />
+  <Section heading="C109">
+    <Content text="出展日時・場所">
+        <div class={vstack({ alignItems: "normal" })}>
+            <p class={css({ fontSize: "xl" })}>火曜日（1 日目）西 2 き 38a</p>
+            <p class={css({ fontSize: "xl" })}>「アヴァンガルダ」</p>
+            <a href="https://webcatalog.circle.ms/circle/24022394" class={css({
+                bg: "#6c3dd5",
+                py: "2",
+                w: "52",
+                color: "#72b6e3",
+                border: "2",
+                borderColor: "#8560fe",
+                borderStyle: "solid",
+                fontSize: "xl",
+                textAlign: "center",
+                _hover: {
+                    bg: "#8560fe"
+                }
+            })}>
+                コミケ Web カタログ
+            </a>
+        </div>
+    </Content>
+    <Content text="頒布物一覧">
+        <WorksCard
+            img={play_back_ticket}
+            img_alt="再挑戦チケット―PLAY BACK TICKET―"
+            is_new={true}
+            is_r18={true}
+            title="再挑戦チケット―PLAY BACK TICKET―"
+            meta="1,000 円／A6; ページ数未定（約 150,000 字予定）"
+            description="<b>雨夜燕</b>が目を醒ますと、そこは一年前の入学式の日だった。<br>彼女は、<b>プロデューサー</b>ともう一度出会い、再び夢に翔けることになる。<br>しかし彼らは、同じ夢を抱きながら道を違え、やがて亀裂は底の見えない奈落へと広がっていく。<br>彼らは出会わない方が良かったのか？<br>円環する世界の中で、彼らが導き出す答えとは。"
+            links={[
+                {
+                    href: "https://www.pixiv.net/novel/show.php?id=",
+                    text: "サンプル"
+                },
+                // {
+                //     href: "https://anima-kristall.booth.pm/items/",
+                //     text: "BOOTH"
+                // }
+            ]}
+        />
+        <WorksCard
+            img={cry_and_night}
+            img_alt="Cry & Night"
+            is_new={false}
+            is_r18={false}
+            title="Cry & Night"
+            meta="700 円／CD／付属：楽曲コミュ（約 27,000 字）；ハイレゾ音源（96 kHz / 24 bit）"
+            description="もしも、『クライアイ』楽曲コミュにて没にされた歌詞たちが、本当に曲となっていたら――<br>
+            全曲楽曲コミュつきでお送りする、「あったかもしれない」4 曲！<br>
+            さらに、『極夜の契り』は、新刊『再挑戦チケット―PLAY BACK TICKET―』の挿入歌としてもリンクしています！<br>
+            <br>
+            【トラックリスト】<br>
+            <br>
+            1. Absurd World<br>
+            2. God is Dead<br>
+            3. BOOT’O VERSE<br>
+            4. 極夜の契り"
+            links={[
+                {
+                    href: "https://www.nicovideo.jp/watch/sm46821156",
+                    text: "XFD"
+                },
+                {
+                    href: "https://anima-kristall.booth.pm/items/8940742",
+                    text: "BOOTH"
+                }
+            ]}
+        />
+        <WorksCard
+            img={schwarze_schwalbe}
+            img_alt="Schwarze Schwalbe"
+            is_new={false}
+            is_r18={false}
+            title="Schwarze Schwalbe"
+            meta="1,000 円／B5; 140 ページ（約 80,000 字）"
+            description="紅坂が Pixiv へ投稿した雨夜燕二次創作小説の初期作品の再録（脚注での作者コメンタリーつき）、「死体時空」完結篇にあたる書き下ろし作品『標』、26 年 5 月に発生した「ある事件」へユング心理学の切り口から斬り込むコラムを収録した、「Anima-Kristall」初の頒布物！<br>
+            <br>
+            【『標』あらすじ】<br>
+            <br>
+            冬の H.I.F. で優勝し、一番星―プリマステラ―に輝いた<b>雨夜燕</b>。<br>
+            <b>プロデューサー</b>の “ 愚者の独白 ” を聞いた彼女は、壇上で何を語るのか。<br>
+            そのとき、<b>秦谷美鈴</b>を失ったもう一人の偶像―アイドル―・<b>月村手毬</b>は。<br>
+            本文約 15,000 字でお届けする、「死体時空」完結篇。
+
+            "
+            links={[
+                {
+                    href: "https://www.pixiv.net/novel/show.php?id=28125520",
+                    text: "『標』サンプル"
+                },
+                {
+                    href: "https://www.pixiv.net/novel/series/15707861",
+                    text: "「死体時空」シリーズ"
+                },
+                {
+                    href: "https://anima-kristall.booth.pm/items/8440593",
+                    text: "BOOTH"
+                }
+            ]}
+        />
+    </Content>
+    <Content text="購入特典一覧（暫定）">
+        <b>本情報は暫定のものです。<br>変更となる場合がありますので、開催直前に改めてご確認ください。</b>
+        <WorksCard
+            img={shiori}
+            img_alt="しおり"
+            img_width="12"
+            title="しおり"
+            meta="38 mm × 125 mm"
+            description="文庫本サイズの本へ挟むにあたって、最適なしおり。<br>
+                黒塗りしてある画像上部の文字は、購入してからのお楽しみ！"
+        />
+        <p>※いずれも、<b>新刊『再挑戦チケット―PLAY BACK TICKET―』の購入特典</b>となります。</p>
+    </Content>
+    <Content text="応援バナー">
+      <p>C109 の出展を記念して、応援バナーを配布します！<br>よろしければ、ホームページ等へお貼りいただけますと嬉しいです。</p>
+      <div class={css({
+        bg: "zinc.800",
+        my: "4",
+        p: "4",
+        border: "1",
+        borderColor: "white",
+        borderStyle: "solid",
+      })}>
+        <code class={css({
+          fontSize: { base: "10", md: "12" },
+          whiteSpace: "pre-wrap"
+        })} set:text={code} />
+      </div>
+      <p>画像サイズ : 200 × 40</p>
+      <a href="https://www.ak47.work/c109">
+        <Image src={"https://www.ak47.work/assets/banner/c109_banner.png"} width={200} height={40} alt="C109 出展情報 | 火曜日（1 日目）西 2 き 38a「アヴァンガルダ」| AK47's HomePage" />
+      </a>
+    </Content>
+  </Section>
+</C109Layout>

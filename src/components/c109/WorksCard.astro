@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import { Link } from "@lucide/astro";
+import { flex, hstack, vstack } from "../../../styled-system/patterns";
+import { css } from "../../../styled-system/css";
+
+interface Props {
+    img: ImageMetadata;
+    img_alt: string;
+    img_width?: string;
+    is_new?: boolean;
+    is_r18?: boolean;
+    title: string;
+    meta: string;
+    description?: string;
+    links?: Links[];
+}
+
+interface Links {
+    href: string;
+    text: string;
+}
+
+const { img, img_alt, img_width, is_new, is_r18, title, meta, description, links } = Astro.props;
+
+---
+<div class={flex({ direction: { base: "column", md: "row" }, align: "center", border: "1", borderStyle: "solid", my: "4" })}>
+    <Image src={img} alt={img_alt} class={css({ w: img_width ?? "32", px: "2", objectFit: "contain" })} />
+    <div class={vstack({ alignItems: "normal", px: { base: "2", md: "0" }, py: "2", gap: "2" })}>
+        <div class={hstack({ gap: "2" })}>
+            {
+                is_new !== undefined &&
+                (
+                    is_new ?
+                        <p class={css({ w: "12", textAlign: "center", fontSize: "sm", bg: "#8560fe", color: "white" })}>新刊</p>
+                    :
+                        <p class={css({ w: "12", textAlign: "center", fontSize: "sm", bg: "#6c3dd5", color: "white" })}>既刊</p>
+                )
+            }
+            {
+                is_r18 !== undefined && (
+                    is_r18 ?
+                        <p class={css({ w: "12", textAlign: "center", fontSize: "sm", bg: "red", color: "white" })}>18 禁</p>
+                    :
+                        <p class={css({ w: "12", textAlign: "center", fontSize: "sm", bg: "blue.500", color: "white" })}>全年齢</p>
+                )
+            }
+        </div>
+        <div class={vstack({ alignItems: "normal", gap: "2" })}>
+            <p class={css({ fontSize: { base: "lg", md: "xl" } })}>{title}</p>
+            <p class={css({ fontSize: "sm", color: "white" })}>{meta}</p>
+            {
+                description &&
+                <p class={css({ fontSize: "xs" })} set:html={description} />
+            }
+            {
+                links &&
+                <div class={hstack({ gap: "2" })}>
+                    {
+                        links.map((link) => (
+                            <a href={link.href} class={hstack({
+                                bg: "#6c3dd5",
+                                px: "2",
+                                color: "#72b6e3",
+                                border: "2",
+                                borderColor: "#8560fe",
+                                borderStyle: "solid",
+                                fontSize: "sm",
+                                textAlign: "center",
+                                _hover: {
+                                    bg: "#8560fe"
+                                }
+                            })}>
+                                <Link size={12} />
+                                {link.text}
+                            </a>
+                        ))
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
