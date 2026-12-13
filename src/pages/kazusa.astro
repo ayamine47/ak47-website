@@ -8,6 +8,7 @@ import Content from '../components/Content.astro';
 import Section from '../components/Section.astro';
 import WorksCard from '../components/WorksCard.astro';
 
+import c109 from '../assets/c109/c109_og.png';
 import cry_and_night from '../assets/kazusa/cry_and_night.png';
 import dawn_and_fly from '../assets/kazusa/dawn_and_fly.webp';
 
@@ -94,6 +95,18 @@ const works: WorkMetaData[] = [
           <li>シンセサイザー : KORG X50</li>
           <li>オーディオインタフェース : Presonus AudioBox iTwo</li>
         </div>
+      </Content>
+
+      <Content text='特設ページ一覧'>
+        <WorksCard
+          title="C109 出展情報"
+          href="/c109"
+          image={c109}
+          alt_text="C109 出展情報"
+          date="26.12.29"
+          tags={[ "二次創作", "学マス", "雨夜燕" ]}
+          description="C109 火曜日（1 日目）西 2 き 38a『アヴァンガルダ』の出展情報ページ。"
+        />
       </Content>
 
       <Content text='楽曲一覧'>
