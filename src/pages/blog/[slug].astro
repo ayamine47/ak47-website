@@ -78,13 +78,19 @@ function truncateDescription(text: string, maxLength = 80) {
       href='/blog'
       class={css({
         my: '4',
-        px: '8',
-        py: '4',
+        px: '4',
+        py: '2',
         bg: '#6c3dd5',
         color: '#72b6e3',
+        border: "2",
+        borderColor: "#8560fe",
+        borderStyle: "solid",
         fontSize: "2xl",
         fontFamily: 'mplus',
-        fontWeight: 'bold'
+        fontWeight: 'bold',
+        _hover: {
+          bg: "#8560fe"
+        }
       })}
     >
       もどる

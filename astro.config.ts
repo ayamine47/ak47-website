@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import imgAttr from "remark-imgattr";
+import mermaid from 'astro-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,5 +18,11 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [imgAttr],
   },
+  integrations: [
+    mermaid({
+      theme: 'dark',
+      autoTheme: true
+    })
+  ],
   site: "https://www.ak47.work"
 });
