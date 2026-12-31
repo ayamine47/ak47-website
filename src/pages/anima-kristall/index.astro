@@ -1,0 +1,65 @@
+---
+import '../../styles/global.css';
+import { css } from '../../../styled-system/css';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+import Content from '../../components/Content.astro';
+import Section from '../../components/Section.astro';
+import WorksCard from '../../components/WorksCard.astro';
+
+import play_back_ticket from "../../assets/c109/play_back_ticket.png";
+
+interface WorkMetaData {
+  title: string;
+  href: string;
+  image?: ImageMetadata;
+  description: string;
+}
+
+const works: WorkMetaData[] = [
+  // template
+  /*
+  {
+    title: '',
+    href: '',
+    image: ,
+    date: '',
+    tags: [
+      ''
+    ],
+    description: ''
+  },
+  */
+    {
+    title: '再挑戦チケット―PLAY BACK TICKET―',
+    href: 'https://drive.ak47.work/s/play-back-ticket',
+    image: play_back_ticket,
+    date: '26.12.29',
+    description: "PW: ブックカバー裏面のバーコードの下に書かれている 8 桁の番号を ! で囲った 10 桁の文字列"
+  },
+];
+
+---
+
+<BaseLayout pageTitle='Anima-Kristall'>
+  <Section heading='Anima-Kristall'>
+      <p class={css({ alignSelf: "center", fontSize: "xl" })}><a href="https://www.avant-garuda.org" class={css({ color: "#72b6e3" })}>サークル『アヴァンガルダ』</a>内の AK47 の個人ブランド</p>
+
+      <Content text='サポートページ'>
+        {
+          works.map((work) => (
+            <WorksCard
+              title={work.title}
+              href={work.href}
+              image={work.image}
+              alt_text={work.title}
+              date={work.date}
+              tags={work.tags}
+              description={work.description}
+            />
+          ))
+        }
+      </Content>
+  </Section>
+</BaseLayout>

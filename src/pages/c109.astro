@@ -28,7 +28,7 @@ const code = `<a href="https://www.ak47.work/c109">
   <Image src={hero_pc} alt="Hero of C109" class={css({ display: { base: "none", md: "block" }, pt: "2" })} />
   <Image src={hero_mobile} alt="Hero of C109" class={css({ display: { base: "block", md: "none" } })} />
   <Section heading="C109">
-    <p class={css({ fontSize: "2xl" })}>出展は無事終了いたしました。<br>スペースへお越しくださった方、ありがとうございました！</p>
+    <p class={css({ alignSelf: "center", fontSize: "2xl" })}>出展は無事終了いたしました。<br>スペースへお越しくださった皆様、<br>ありがとうございました！</p>
     <Content text="事後通販">
         <div class={vstack({ alignItems: "normal" })}>
             <p class={css({ fontSize: "xl" })}>以下の BOOTH にて、事後通販を行っております！</p>
@@ -73,7 +73,8 @@ const code = `<a href="https://www.ak47.work/c109">
         </div>
     </Content>
     <Content text="新刊 18 禁小説 PV">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/ymNXMBrzb1E?si=3elDZ8rs1-4t3He4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ymNXMBrzb1E?si=3elDZ8rs1-4t3He4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class={css({ display: { base: "none", md: "block" } })}></iframe>
+        <iframe width="356" height="200" src="https://www.youtube.com/embed/ymNXMBrzb1E?si=3elDZ8rs1-4t3He4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class={css({ display: { base: "block", md: "none" } })}></iframe>
     </Content>
     <Content text="頒布物一覧">
         <WorksCard
