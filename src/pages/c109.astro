@@ -5,6 +5,7 @@ import Content from "../components/Content.astro";
 import Section from "../components/Section.astro";
 import C109Layout from "../layouts/C109Layout.astro";
 
+import search_for_light from "../assets/c109/jacket.png";
 import hero_pc from "../assets/c109/hero_pc.png";
 import hero_mobile from "../assets/c109/hero_mobile.png";
 import cry_and_night from '../assets/kazusa/cry_and_night.png';
@@ -27,6 +28,28 @@ const code = `<a href="https://www.ak47.work/c109">
   <Image src={hero_pc} alt="Hero of C109" class={css({ display: { base: "none", md: "block" }, pt: "2" })} />
   <Image src={hero_mobile} alt="Hero of C109" class={css({ display: { base: "block", md: "none" } })} />
   <Section heading="C109">
+    <p class={css({ fontSize: "2xl" })}>出展は無事終了いたしました。<br>スペースへお越しくださった方、ありがとうございました！</p>
+    <Content text="事後通販">
+        <div class={vstack({ alignItems: "normal" })}>
+            <p class={css({ fontSize: "xl" })}>以下の BOOTH にて、事後通販を行っております！</p>
+            <a href="https://anima-kristall.booth.pm" class={css({
+                bg: "#6c3dd5",
+                py: "2",
+                w: "24",
+                color: "#72b6e3",
+                border: "2",
+                borderColor: "#8560fe",
+                borderStyle: "solid",
+                fontSize: "md",
+                textAlign: "center",
+                _hover: {
+                    bg: "#8560fe"
+                }
+            })}>
+                BOOTH
+            </a>
+        </div>
+    </Content>
     <Content text="出展日時・場所">
         <div class={vstack({ alignItems: "normal" })}>
             <p class={css({ fontSize: "xl" })}>火曜日（1 日目）西 2 き 38a</p>
@@ -34,12 +57,12 @@ const code = `<a href="https://www.ak47.work/c109">
             <a href="https://webcatalog.circle.ms/circle/24022394" class={css({
                 bg: "#6c3dd5",
                 py: "2",
-                w: "52",
+                w: "48",
                 color: "#72b6e3",
                 border: "2",
                 borderColor: "#8560fe",
                 borderStyle: "solid",
-                fontSize: "xl",
+                fontSize: "md",
                 textAlign: "center",
                 _hover: {
                     bg: "#8560fe"
@@ -48,6 +71,9 @@ const code = `<a href="https://www.ak47.work/c109">
                 コミケ Web カタログ
             </a>
         </div>
+    </Content>
+    <Content text="新刊 18 禁小説 PV">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ymNXMBrzb1E?si=3elDZ8rs1-4t3He4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </Content>
     <Content text="頒布物一覧">
         <WorksCard
@@ -63,10 +89,14 @@ const code = `<a href="https://www.ak47.work/c109">
                     href: "https://www.pixiv.net/novel/show.php?id=29879753",
                     text: "サンプル"
                 },
-                // {
-                //     href: "https://anima-kristall.booth.pm/items/",
-                //     text: "BOOTH"
-                // }
+                {
+                    href: "https://www.nicovideo.jp/watch/sm47246533",
+                    text: "PV"
+                },
+                {
+                    href: "https://anima-kristall.booth.pm/items/9577656",
+                    text: "BOOTH"
+                }
             ]}
         />
         <WorksCard
@@ -130,8 +160,28 @@ const code = `<a href="https://www.ak47.work/c109">
             ]}
         />
     </Content>
-    <Content text="購入特典一覧（暫定）">
-        <b>本情報は暫定のものです。<br>変更となる場合がありますので、開催直前に改めてご確認ください。</b>
+    <Content text="購入特典一覧">
+        <WorksCard
+            img={search_for_light}
+            img_alt="シングル『Search for Light』"
+            img_width="24"
+            title="シングル『Search for Light』"
+            meta="CD"
+            description="
+                『再挑戦チケット―PLAY BACK TICKET―』の主題歌『Search for Light』および挿入歌『黎明翔破』を収録したシングル！<br>
+                <br>
+                【トラックリスト】<br>
+                <br>
+                1. Search for Light<br>
+                2. 黎明翔破<br>
+                3. Search for Light Instrumental<br>
+                4. 黎明翔破 Instrumental<br>
+                5. Search for Light PV Size<br>
+                6. 黎明翔破 PV Size<br>
+                7. Search for Light PV Size Instrumental<br>
+                8. 黎明翔破 PV Size Instrumental<br>
+            "
+        />
         <WorksCard
             img={shiori}
             img_alt="しおり"

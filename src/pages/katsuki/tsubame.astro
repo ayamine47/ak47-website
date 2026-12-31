@@ -23,10 +23,13 @@ import hara from '../../assets/katsuki/hara.jpg';
 import ittai_itsukara_1 from '../../assets/katsuki/ittai_itsukara_1.jpg';
 import ittai_itsukara_2 from '../../assets/katsuki/ittai_itsukara_2.jpg';
 import ittai_itsukara_3 from '../../assets/katsuki/ittai_itsukara_3.jpg';
+import kuwaeru from "../../assets/katsuki/kuwaeru.jpg";
 import love_game from '../../assets/katsuki/love_game.jpg';
+import marubame from "../../assets/katsuki/marubame.jpg";
 import nuku from '../../assets/katsuki/nuku.jpg';
 import oni from '../../assets/katsuki/oni.jpg';
 import pad from '../../assets/katsuki/pad.jpg';
+import play_back_ticket from "../../assets/c109/play_back_ticket.png";
 import pr1de from '../../assets/katsuki/pr1de.jpg';
 import schwarze_schwalbe from '../../assets/katsuki/schwarze_schwalbe.png';
 import sekigahara from '../../assets/katsuki/sekigahara.jpg';
@@ -55,6 +58,17 @@ interface WorkMetaData {
 }
 
 const products: WorkMetaData[] = [
+  {
+    title: '再挑戦チケット―PLAY BACK TICKET―（1,500 JPY）',
+    href: 'https://anima-kristall.booth.pm/items/9577656',
+    image: play_back_ticket,
+    date: '26.12.29',
+    tags: [
+      'C109',
+      'CT2'
+    ],
+    description: "雨夜燕が目を醒ますと、そこは一年前の入学式の日だった。\n彼女は、プロデューサーともう一度出会い、再び夢に翔けることになる。\nしかし彼らは、同じ夢を抱きながら道を違え、やがて亀裂は底の見えない奈落へと広がっていく。\n彼らは出会わない方が良かったのか？\n円環する世界の中で、彼らが導き出す答えとは。"
+  },
   {
     title: 'Cry & Night（700 JPY）',
     href: 'https://anima-kristall.booth.pm/items/8940742',
@@ -103,24 +117,24 @@ const novel_series: WorkMetaData[]= [
   },
   */
   {
-    title: '円環時空',
-    href: 'https://www.pixiv.net/novel/series/16602912',
-    image: enkan,
-    date: '26.06 -',
-    tags: [
-      ''
-    ],
-    description: '燕とプロデューサーが、冬の H.I.F. に敗れた後の時空。\n悲しみを繰り返し、彼らはどこへ行くのだろう？'
-  },
-  {
     title: '大学生時空',
     href: 'https://www.pixiv.net/novel/series/15436869',
     image: daigakusei,
     date: '26.01 -',
     tags: [
-      ''
+      '進行中'
     ],
     description: '燕が、プロデューサーと共に “ 偶像という呪い ” を解き、\n“ 普通の大学生 ” へ戻り、そして進む時空。'
+  },
+  {
+    title: '円環時空',
+    href: 'https://www.pixiv.net/novel/series/16602912',
+    image: enkan,
+    date: '26.06 - 26.12',
+    tags: [
+      '完結済'
+    ],
+    description: '燕とプロデューサーが、冬の H.I.F. に敗れた後の時空。\n悲しみを繰り返し、彼らはどこへ行くのだろう？'
   },
   {
     title: '死体時空',
@@ -128,7 +142,7 @@ const novel_series: WorkMetaData[]= [
     image: shitai,
     date: '26.03 - 26.05',
     tags: [
-      ''
+      '完結済'
     ],
     description: '燕が、プロデューサーの殺人を隠す時空。\n罪人の告解から真実を知った時、彼女は黒き王となる――'
   },
@@ -174,11 +188,48 @@ const novel_works: WorkMetaData[] = [
   },
   */
   {
+    title: '丸燕製麺は一軒一軒が製麺場',
+    href: 'https://www.pixiv.net/novel/show.php?id=30041598',
+    image: marubame,
+    date: '26.12.31',
+    tags: [
+      '物語的文章'
+    ],
+    description: '燕は、プロデューサーのために手打ち蕎麦を作ると豪語して――'
+  },
+  {
+    title: '【C109 新刊サンプル】再挑戦チケット―PLAY BACK TICKET―',
+    href: 'https://www.pixiv.net/novel/show.php?id=29879753',
+    image: play_back_ticket,
+    date: '26.12.13',
+    series: "円環時空",
+    tags: [
+      '18 禁',
+      '物語的文章',
+      "篠澤広",
+      "十王星南"
+    ],
+    description: '『再挑戦チケット―PLAY BACK TICKET―』のサンプル。<br>Case1「始まる」から Case3「墜ちる」までをお読みいただけます。'
+  },
+  {
+    title: '「雨夜さん、咥えてください」',
+    href: 'https://www.pixiv.net/novel/show.php?id=29804535',
+    image: kuwaeru,
+    date: '26.12.05',
+    series: "円環時空",
+    tags: [
+      '18 禁',
+      '物語的文章'
+    ],
+    description: '雨夜燕は、プロデューサーから迫られ、イラマチオをするが――'
+  },
+  {
     title: '燕「デッド・オア・アライヴ！」',
     href: 'https://www.pixiv.net/novel/show.php?id=29511385',
     image: dead_or_alive,
     date: '26.10.31',
     tags: [
+      '物語的文章',
       '倉本千奈',
       '氷渡香名江'
     ],
@@ -473,7 +524,7 @@ const novel_works: WorkMetaData[] = [
 
 const characterTagCounts = novel_works.reduce((acc, work) => {
   work.tags.forEach((tag) => {
-    if (tag && tag !== '物語的文章' && tag !== '説明的文章') {
+    if (tag && tag !== '物語的文章' && tag !== '説明的文章' && tag !== '18 禁') {
       acc[tag] = (acc[tag] || 0) + 1;
     }
   });
@@ -510,6 +561,7 @@ const sortedCharacterTags = Object.entries(characterTagCounts)
               href={work.href}
               image={work.image}
               alt_text={work.title}
+              tags={work.tags}
               date={work.date}
               description={work.description}
             />
@@ -526,6 +578,7 @@ const sortedCharacterTags = Object.entries(characterTagCounts)
               href={work.href}
               image={work.image}
               alt_text={work.title}
+              tags={work.tags}
               date={work.date}
               description={work.description}
             />
